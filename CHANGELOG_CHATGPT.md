@@ -2,6 +2,8 @@
 Log of every change made by ChatGPT. Newest first. Claude reads this to catch up.
 Format: date - what changed - files touched - why - anything left undone.
 
+2026-12-07 - index.html: reverted the mobile hero reframing, copy and comparison button at the owner’s request. Restored the previous hero. Pending Pages verification.
+
 2026-12-07 - index.html: gave the mobile hero its own image framing and a darker background behind the copy. Added a comparison link directly below the rewritten introduction. Pending live mobile review.
 
 2026-12-07 - index.html and app.js: removed custom builds and expansion offers from the site and navigation. Clarified fixed layouts and module configurations, revised the site planning step, and updated the contact form to capture the chosen model. Pending live review.
