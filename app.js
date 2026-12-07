@@ -33,7 +33,7 @@ pick(1);
 
 /* ---------- module configurator ---------- */
 const CAT = {
-  sleep:  { name: 'Sleep', sleeps: 2 },
+  sleep:  { name: 'Bedroom', sleeps: 2 },
   living: { name: 'Kitchen + living', sleeps: 0 },
   bath:   { name: 'Bath', sleeps: 0 },
   studio: { name: 'Studio', sleeps: 0 },
@@ -41,7 +41,8 @@ const CAT = {
   bunk:   { name: 'Bunk room', sleeps: 2 }
 };
 const DEF = ['sleep', 'living', 'bath'];
-let layout = [...DEF], deck = true, fresh = -1;
+let customPlan = false;
+let layout = [...DEF], deck = false, fresh = -1;
 const MAX = 5, W = 120, H = 125, X0 = 40, Y0 = 70;
 const chipsBox = $('#addChips'), svg = $('#planSvg');
 
@@ -69,7 +70,9 @@ function renderPlan() {
   if (deck && n) g += `<g><rect x="${ox-18}" y="${Y0+H}" width="${wid+36}" height="62" fill="#E5C9A2" stroke="#B48A5C" stroke-width="1"/>${Array.from({length: Math.floor((wid+36)/10)}, (_, i) => `<path d="M${ox-18+i*10+10} ${Y0+H}v62" stroke="#C9A77D" stroke-width="1"/>`).join('')}<text x="${ox+wid/2}" y="${Y0+H+38}" text-anchor="middle" font-size="13" fill="#563F39">cedar deck</text></g>`;
   layout.forEach((k, i) => {
     const x = ox + i * W;
-    g += `<g class="mod${i === fresh ? ' pop' : ''}" data-i="${i}" role="button" tabindex="0" aria-label="Remove ${CAT[k].name}"><rect x="${x}" y="${Y0}" width="${W}" height="${H}" fill="#FAF6EF" stroke="#563F39" stroke-width="5"/>${glyph(k, x, Y0)}<g class="x"><circle cx="${x+W-14}" cy="${Y0+14}" r="10" fill="#C76F4D"/><path d="M${x+W-18} ${Y0+10}l8 8M${x+W-10} ${Y0+10}l-8 8" stroke="#fff" stroke-width="1.6"/></g></g>`;
+    const extra = i >= DEF.length;
+    const attrs = extra ? `class="mod${i === fresh ? ' pop' : ''}" data-i="${i}" role="button" tabindex="0" aria-label="Remove future ${CAT[k].name}"` : '';
+    g += `<g ${attrs}>` + `<rect x="${x}" y="${Y0}" width="${W}" height="${H}" fill="${extra ? '#EADBC4' : '#FAF6EF'}" stroke="#563F39" stroke-width="5"/>${glyph(k, x, Y0)}<g class="x"><circle cx="${x+W-14}" cy="${Y0+14}" r="10" fill="#C76F4D"/><path d="M${x+W-18} ${Y0+10}l8 8M${x+W-10} ${Y0+10}l-8 8" stroke="#fff" stroke-width="1.6"/></g></g>`;
     if (i) g += `<path d="M${x} ${Y0-6}v${H+12}" stroke="#C76F4D" stroke-width="1.5" stroke-dasharray="4 4"/>`;
   });
   // names under/over modules
@@ -83,19 +86,31 @@ function renderPlan() {
   });
 }
 function renderChips() {
-  chipsBox.innerHTML = Object.entries(CAT).map(([k, v]) => `<button class="chip" data-k="${k}" ${layout.length >= MAX ? 'disabled' : ''}><b>+</b>${v.name}</button>`).join('');
+  chipsBox.innerHTML = ['sleep','studio','bunk'].map(k => [k,CAT[k]]).map(([k, v]) => `<button class="chip" data-k="${k}" ${layout.length >= MAX ? 'disabled' : ''}><b>+</b>${v.name}</button>`).join('');
   $$('.chip', chipsBox).forEach(b => b.onclick = () => { if (layout.length < MAX) { layout.push(b.dataset.k); fresh = layout.length - 1; update(); } });
 }
 function update() {
   renderChips(); renderPlan();
+  $('#existingPlan').setAttribute('aria-pressed', !customPlan);
+  $('#customPlan').setAttribute('aria-pressed', customPlan);
+  $('#sendLayout').textContent = customPlan ? 'Discuss a custom layout with Aaron →' : 'Ask Aaron about his layouts →';
+  const count = layout.length - DEF.length;
+  $('#extensionHint').textContent = count ? (count === 2 ? 'Two extensions shown. ' : '') + 'Select a shaded room to remove it.' : 'Choose a room to extend the house.';
   const n = layout.length;
   $('#sMods').textContent = n; $('#sArea').textContent = n * 6 + ' m²'; $('#sLen').textContent = (n * 2.4).toFixed(1) + ' m';
   $('#sSleep').textContent = layout.reduce((s, k) => s + CAT[k].sleeps, 0);
   $('#deckChip').setAttribute('aria-pressed', deck);
 }
 $('#deckChip').onclick = () => { deck = !deck; fresh = -1; update(); };
-$('#resetChip').onclick = () => { layout = [...DEF]; deck = true; fresh = -1; update(); };
-const layoutText = () => layout.length ? `${layout.map(k => CAT[k].name).join(' + ')}${deck ? ' + cedar deck' : ''} (${layout.length} modules, about ${layout.length * 6} m²)` : '';
+$('#resetChip').onclick = () => { layout = [...DEF]; deck = false; fresh = -1; update(); };
+$('#existingPlan').onclick = () => { customPlan = false; update(); };
+$('#customPlan').onclick = () => { customPlan = true; update(); };
+const layoutText = () => {
+  const rooms = layout.slice(DEF.length).map(k => CAT[k].name.toLowerCase());
+  return (customPlan ? "I'd like to discuss a custom floor plan." : "Could you show me your available floor plans?")
+    + (rooms.length ? ' I might add a ' + rooms.join(' and a ') + ' later.' : '')
+    + (deck ? ' I would also like to ask about a cedar deck.' : '');
+};
 $('#sendLayout').onclick = () => { $('#layoutField').value = layoutText(); $('#contact').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); setTimeout(() => $('#form [name=name]').focus({ preventScroll: true }), 900); };
 $('#customBtn').addEventListener('click', () => { const s = $('#form [name=use]'); s.value = 'A custom house'; });
 update();

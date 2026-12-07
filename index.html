@@ -143,8 +143,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}img{display:block;max-width:100%
 .build .rail div::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:var(--f,0%);background:var(--cocoa)}
 .build .rail div.on{color:var(--cocoa)}
 .lbl{position:absolute;left:0;top:0;z-index:2;font-size:13px;color:var(--cocoa);white-space:nowrap;pointer-events:none;transform:translate(-50%,-50%);opacity:0;transition:opacity .4s}
-.lbl.mod{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 14px;box-shadow:0 8px 24px rgba(47,36,31,.08)}
-.lbl.mod b{font-weight:500}
+.build .lbl.mod{display:none}
 .loader{position:absolute;right:var(--pad);top:96px;font-size:13px;color:var(--muted);z-index:3;transition:opacity .5s}
 .build .fallback{position:absolute;inset:0;display:none}.build .fallback img{width:100%;height:100%;object-fit:cover}
 .build.nogl .fallback{display:block}.build.nogl canvas{display:none}
@@ -188,24 +187,25 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}img{display:block;max-width:100%
 .plan .paper{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px;opacity:.55}
 .plan svg{position:relative;width:100%;height:auto;flex:1;max-height:520px}
 .plan .hint{position:relative;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.plan .mod{cursor:pointer}.plan .mod:hover .x{opacity:1}.plan .x{opacity:0;transition:opacity .3s}
+.plan .mod{cursor:pointer}.plan .mod:hover .x,.plan .mod:focus .x{opacity:1}.plan .x{opacity:0;transition:opacity .3s}
 .plan .pop{animation:pop .7s var(--ease)}@keyframes pop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 @media(max-width:900px){.modules .head,.cfg{grid-template-columns:1fr}.plan{min-height:0}}
 </style>
 <section class="band modules" id="modules">
   <div class="wrap">
     <div class="head">
-      <div><div class="dim" data-reveal><i></i>Modules</div><h2 data-reveal>Start with one. <em>Add</em> more later.</h2></div>
-      <p data-reveal>Each module is about 2.4 × 2.5 m. Put them together in any order to make the house you need, and add another when life changes. Try it below.</p>
+      <div><div class="dim" data-reveal><i></i>Modules</div><h2 data-reveal>A home with room to <em>grow.</em></h2></div>
+      <p data-reveal>Ask Aaron to show you his floor plans, or work with him on a custom layout for your land. If you think you might need more space later, he can plan where another room could join the house.</p>
     </div>
     <div class="cfg" data-reveal>
       <div class="panel">
-        <div><div class="lab">Add a module (up to 5)</div><div class="chips" id="addChips"></div></div>
-        <div><div class="lab">Outside</div><div class="chips"><button class="chip" id="deckChip" aria-pressed="true">Cedar deck</button><button class="chip" id="resetChip">Start again</button></div></div>
+        <div><div class="lab">Your starting point</div><div class="chips" role="group" aria-label="House layout"><button class="chip" id="existingPlan" aria-pressed="true">Aaron's layouts</button><button class="chip" id="customPlan" aria-pressed="false">Custom layout</button></div></div>
+        <div><div class="lab">Try a future extension</div><div class="chips" id="addChips"></div></div>
+        <div><div class="lab">In this example</div><div class="chips"><button class="chip" id="deckChip" aria-pressed="false">Cedar deck</button><button class="chip" id="resetChip">Reset example</button></div></div>
         <div class="stats" aria-live="polite"><div><b id="sMods">3</b><span>modules</span></div><div><b id="sArea">18 m²</b><span>inside</span></div><div><b id="sLen">7.2 m</b><span>long</span></div><div><b id="sSleep">2</b><span>sleep here</span></div></div>
-        <button class="btn" id="sendLayout">Send this layout to Aaron →</button>
+        <button class="btn" id="sendLayout">Ask Aaron about his layouts &rarr;</button>
       </div>
-      <div class="plan"><div class="paper"></div><svg id="planSvg" role="img" aria-label="Floor plan of your layout"></svg><div class="hint"><span>Click a module in the plan to remove it.</span><span>Sizes are approximate.</span></div></div>
+      <div class="plan"><div class="paper"></div><p style="position:relative;margin:0">An example house. Try adding a bedroom for guests or a studio for work.</p><svg id="planSvg" role="group" aria-label="Example floor plan with optional extensions"></svg><div class="hint"><span id="extensionHint">Choose a room to extend the house.</span><span>Illustrative plan. Sizes are approximate.</span></div></div>
     </div>
   </div>
 </section>
@@ -453,7 +453,7 @@ select option{color:#2F241F}textarea{min-height:130px;resize:vertical}
       <label>Email<input name="email" type="email" required autocomplete="email"></label>
       <label>Where is your land?<input name="where" placeholder="e.g. near Óbidos, or still looking"></label>
       <label>What is it for?<select name="use"><option>Glamping or guest house</option><option>My own home</option><option>A holiday house</option><option>Studio or office</option><option>A custom house</option><option>Not sure yet</option></select></label>
-      <label class="full">Your layout<input name="layout" id="layoutField" placeholder="Build one in Modules above, or describe it"></label>
+      <label class="full">Your layout<input name="layout" id="layoutField" placeholder="Ask about existing plans or describe your own"></label>
       <label class="full">Message<textarea name="msg" placeholder="Anything we should know: budget, timing, the view…"></textarea></label>
       <button class="btn full" type="submit">Prepare my message →</button>
       <div class="done" id="done" aria-live="polite"><b>Your message is ready.</b> This preview doesn't send it for you: copy it, or open it in your email app, and send it to woodswork@gmail.com.<pre id="out"></pre><div class="row"><button type="button" class="btn" id="copyBtn">Copy message</button><a class="btn" id="mailBtn" href="#">Open in email</a></div></div>
