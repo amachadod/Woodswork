@@ -80,17 +80,30 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}img{display:block;max-width:100%
 @keyframes up{to{transform:none}}
 .hero .sub{margin-top:26px;font-size:clamp(16px,1.35vw,19px);max-width:36ch;opacity:0;animation:fade 1.2s .6s forwards}
 @keyframes fade{to{opacity:.95}}
+.hero .primary{background:var(--paper);color:var(--soil)}
+.hero .primary:hover{background:var(--sand)}
 .hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;font-size:14px;opacity:0;animation:fade 1.2s .9s forwards}
 .scrollcue{display:flex;align-items:center;gap:12px;text-decoration:none}.scrollcue i{width:1px;height:46px;background:rgba(251,248,242,.35);position:relative;overflow:hidden}.scrollcue i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:#FBF8F2;animation:drip 2.2s var(--ease) infinite}
 @keyframes drip{to{top:110%}}
-@media(max-width:600px){.hero::before{background:linear-gradient(180deg,rgba(20,16,10,.62) 0%,rgba(20,16,10,.45) 45%,rgba(20,16,10,.1) 65%,rgba(20,16,10,.6) 100%)}.hero .row{font-size:13px}.scrollcue{display:none}}
+@media(max-width:600px){
+  .hero{min-height:620px;background:var(--soil)}
+  .hero picture{inset:30% 0 0;height:70%}
+  .hero picture img{object-position:58% 64%;animation:none;transform:none}
+  .hero::before{background:linear-gradient(180deg,var(--soil) 0%,var(--soil) 28%,rgba(47,36,31,.96) 35%,rgba(47,36,31,.68) 47%,rgba(47,36,31,0) 65%,rgba(47,36,31,.66) 100%)}
+  .hero .in{padding:clamp(94px,12svh,118px) var(--pad) 24px}
+  .hero h1{font-size:clamp(37px,11vw,56px);max-width:none}
+  .hero .sub{margin:18px 0 20px;max-width:31ch;animation:none;opacity:1}
+  .hero .row{font-size:13px}
+  .scrollcue{display:none}
+}
 </style>
 <section class="hero" id="top">
   <picture><source srcset="assets/img/hero-forest.webp" type="image/webp"><img src="assets/img/hero-forest.jpg" alt="A small wooden house with a steel roof and smoke from its chimney, in a pine forest" fetchpriority="high"></picture>
   <div class="in">
     <div>
       <h1><span class="ln"><span>Built by hand.</span></span><span class="ln"><span>Ready to <em>travel.</em></span></span></h1>
-      <p class="sub">Wooden tiny houses, made in modules in a small workshop on Portugal's Silver Coast, then driven to your land.</p>
+      <p class="sub">Two wooden tiny houses built by hand near Peniche, Portugal, and delivered to your land.</p>
+      <a class="btn primary" href="#modules">Compare the two houses <span aria-hidden="true">↓</span></a>
     </div>
     <div class="row">
       <span>Atouguia da Baleia · Peniche · Portugal<br><span class="cap">Visualisation</span></span>

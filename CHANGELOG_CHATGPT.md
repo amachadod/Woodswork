@@ -2,6 +2,8 @@
 Log of every change made by ChatGPT. Newest first. Claude reads this to catch up.
 Format: date - what changed - files touched - why - anything left undone.
 
+2026-12-07 - index.html: gave the mobile hero its own image framing and a darker background behind the copy. Added a comparison link directly below the rewritten introduction. Pending live mobile review.
+
 2026-12-07 - index.html and app.js: removed custom builds and expansion offers from the site and navigation. Clarified fixed layouts and module configurations, revised the site planning step, and updated the contact form to capture the chosen model. Pending live review.
 
 2026-12-07 - index.html and app.js: replaced the Modules configurator with two vector concepts for the Surf Cabin and Larger Tiny House. Retained the section URL and removed the configurator script. Pending live review.
