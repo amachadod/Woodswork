@@ -320,14 +320,14 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}img{display:block;max-width:100%
 <style>
 .process .road{position:relative;margin:clamp(50px,7vw,90px) 0 10px;height:90px}
 .process .road .line{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.process .truck{position:absolute;bottom:12px;left:0;width:118px;height:auto;transform:translateX(calc(var(--t,0) * (100cqw - 118px)));will-change:transform}
+.process .truck{position:absolute;bottom:12px;left:0;--width:min(218px,100cqw);width:var(--width);height:auto;transform:translateX(calc(var(--t,0) * (100cqw - var(--width))));will-change:transform}
 .process .roadwrap{container-type:inline-size}
 .process .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,36px)}
 .process .steps div{border-top:1px solid var(--line);padding-top:20px;transition:color .5s,border-color .5s;color:var(--muted)}
 .process .steps div.on{color:var(--ink);border-color:var(--cocoa)}
 .process .steps h3{font-size:24px;margin-bottom:10px}.process .steps p{font-size:15.5px;margin:0}
 .process .num{font-size:13px;margin-bottom:10px;display:block;color:var(--clay)}
-@media(max-width:820px){.process .steps{grid-template-columns:1fr 1fr;row-gap:30px}}@media(max-width:500px){.process .steps{grid-template-columns:1fr}.process .truck{width:90px}}
+@media(max-width:820px){.process .steps{grid-template-columns:1fr 1fr;row-gap:30px}}@media(max-width:500px){.process .steps{grid-template-columns:1fr}.process .truck{--width:min(154px,100cqw)}}
 </style>
 <section class="band process" id="process">
   <div class="wrap">
@@ -335,7 +335,21 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}img{display:block;max-width:100%
     <h2 data-reveal style="max-width:18ch">From our workshop to <em>your land.</em></h2>
     <div class="roadwrap"><div class="road" id="road">
       <svg class="line" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="80" x2="1000" y2="80" stroke="#563F39" stroke-opacity=".35" stroke-dasharray="2 8"/></svg>
-      <svg class="truck" viewBox="0 0 118 70" aria-hidden="true"><rect x="2" y="14" width="78" height="34" rx="3" fill="#C76F4D"/><path d="M12 14l14-10h22l14 10z" fill="#563F39"/><rect x="34" y="22" width="12" height="12" fill="#F4EDE2"/><path d="M82 26h20l12 12v10H82z" fill="#563F39"/><path d="M88 30h12l7 7H88z" fill="#E5C9A2"/><circle cx="20" cy="54" r="8" fill="#2F241F"/><circle cx="20" cy="54" r="3" fill="#E5C9A2"/><circle cx="62" cy="54" r="8" fill="#2F241F"/><circle cx="62" cy="54" r="3" fill="#E5C9A2"/><circle cx="100" cy="54" r="8" fill="#2F241F"/><circle cx="100" cy="54" r="3" fill="#E5C9A2"/></svg>
+      <svg class="truck" viewBox="0 0 247 85" aria-hidden="true">
+        <defs><g id="defWheel"><circle r="10" fill="#2F241F"/><circle r="4.5" fill="#E5C9A2"/><circle r="1.6" fill="#563F39"/></g></defs>
+        <path fill="#563F39" d="M4 59h101v3l24 3h11v3h-12l-24-3H4zM3 21 54 2l51 19v2H3z"/>
+        <rect x="7" y="22" width="94" height="38" rx="1" fill="#C76F4D"/>
+        <path fill="#F4EDE2" d="M46 29h15v15H46z"/>
+        <use href="#defWheel" x="42" y="71"/><use href="#defWheel" x="65" y="71"/>
+        <rect x="130" y="38" width="10" height="23" rx="3" fill="#2F241F"/>
+        <path fill="#3C4636" d="M139 27h60l6 19 29 2q3 0 3 3v16h-98z"/>
+        <path fill="#E5C9A2" d="M137 29v-4q0-3 5-3h53q5 0 7 7z"/>
+        <path fill="#F4EDE2" d="M143 32h24v13h-24zm28 0h10v13h-10zm14 0h12l4 13h-16z"/>
+        <path fill="#E5C9A2" d="M186 50h6v2h-6zm47 1h4v6h-4z"/>
+        <path fill="#C76F4D" d="M139 54h3v5h-3z"/>
+        <path fill="#2F241F" d="M135 64h13v4h-13zm94 0h13v4h-13zm-84 4 5-11h18l5 11zm59 0 5-11h18l5 11z"/>
+        <use href="#defWheel" x="159" y="71"/><use href="#defWheel" x="218" y="71"/>
+      </svg>
     </div></div>
     <div class="steps" id="psteps">
       <div><span class="num">Week 0</span><h3>Talk</h3><p>Tell us about your land, what the house is for and your budget. We'll visit if we can.</p></div>
