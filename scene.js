@@ -14,23 +14,24 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const seg = (p, a, b) => clamp((p - a) / (b - a));
-const R = [0, .18, .40, .60, .84, 1.0001];
+const finish = .66;
+const R = [0, .18, .40, finish];
 
 let target = 0, prog = 0, visible = false;
 const readScroll = () => {
   const r = sec.getBoundingClientRect();
-  target = clamp(-r.top / (r.height - innerHeight));
+  target = clamp(-r.top / (r.height - stage.offsetHeight));
 };
 addEventListener('scroll', readScroll, { passive: true });
 readScroll();
 
 let cur = -1;
 function updateCopy(p) {
-  const idx = Math.min(4, R.findIndex((v, i) => p >= v && p < R[i + 1]));
+  const idx = p < R[1] ? 0 : p < R[2] ? 1 : 2;
   if (idx !== cur) { steps.forEach((s, i) => s.classList.toggle('on', i === idx)); cur = idx; }
   rail.forEach((d, i) => { d.style.setProperty('--f', (seg(p, R[i], R[i + 1]) * 100).toFixed(1) + '%'); d.classList.toggle('on', i === idx); });
   stage.style.setProperty('--grid', (1 - seg(p, .18, .4) * .8).toFixed(3));
-  stage.style.setProperty('--warm', seg(p, .45, .7).toFixed(3));
+  stage.style.setProperty('--warm', seg(p, .45, .60).toFixed(3));
 }
 
 /* ---------- renderer ---------- */
@@ -40,7 +41,7 @@ try {
 } catch (e) { renderer = null; }
 if (!renderer) {
   sec.classList.add('nogl'); loaderEl.style.opacity = 0;
-  const loop = () => { prog = target; updateCopy(prog); requestAnimationFrame(loop); }; loop();
+  const loop = () => { prog = target; updateCopy(prog * finish); requestAnimationFrame(loop); }; loop();
 } else start();
 
 function start() {
@@ -109,15 +110,13 @@ function start() {
   stroke(4.22, Z2, 4.58, Z2, .025, COCOA, .72, .77);
 
   /* ---------- labels ---------- */
-  const mkLabel = (html, cls = '') => { const d = document.createElement('div'); d.className = 'lbl ' + cls; d.innerHTML = html; labelsEl.appendChild(d); return d; };
+  const mkLabel = (html) => { const d = document.createElement('div'); d.className = 'lbl'; d.innerHTML = html; labelsEl.appendChild(d); return d; };
   const L = [
     { el: mkLabel('7.2 m'), pos: new THREE.Vector3(0, 0, -2.5), op: p => seg(p, .08, .12) * (1 - seg(p, .19, .25)) },
     { el: mkLabel('2.5 m'), pos: new THREE.Vector3(4.95, 0, 0), op: p => seg(p, .09, .13) * (1 - seg(p, .19, .25)) },
     { el: mkLabel('18 m² inside'), pos: new THREE.Vector3(0, 0, 0), op: p => seg(p, .12, .15) * (1 - seg(p, .18, .22)) },
     { el: mkLabel('deck'), pos: new THREE.Vector3(-1, 0, 2.2), op: p => seg(p, .14, .16) * (1 - seg(p, .18, .22)) },
   ];
-  const modNames = ['<b>Module 1</b> · sleep', '<b>Module 2</b> · kitchen + living', '<b>Module 3</b> · bath + entry'];
-  const modLabels = modNames.map(n => mkLabel(n, 'mod'));
   const v3 = new THREE.Vector3();
 
   /* ---------- clipping planes and the house ---------- */
@@ -166,7 +165,7 @@ function start() {
       });
       group.add(real, white);
       scene.add(group);
-      mods.push({ group, lo, hi, i });
+      mods.push(group);
     }
     loaderEl.style.opacity = 0;
     }, fail);
@@ -178,13 +177,10 @@ function start() {
     [0.15, [-0.6, 17, 5.8],   [-0.6, 0, 0.9]],
     [0.30, [8.0, 8.5, 14.0],  [-0.6, 1.0, 0.6]],
     [0.42, [11.0, 4.8, 12.6],  [-0.6, 1.4, 0.6]],
-    [0.58, [7.6, 3.9, 14.2],  [-0.8, 1.5, 0.8]],
-    [0.72, [0.1, 6.4, 18.2],  [-0.9, 1.8, 0.6]],
-    [0.84, [-5.5, 6.5, 15.0], [0, 1.6, 0.4]],
-    [1.0,  [-10.5, 3.4, 11.0],[-0.8, 1.3, 0.8]]
+    [0.58, [7.6, 3.9, 14.2],  [-0.8, 1.5, 0.8]]
   ].map(([p, a, b]) => [p, new THREE.Vector3(...a), new THREE.Vector3(...b)]);
   const cPos = new THREE.Vector3(), cTgt = new THREE.Vector3(), off = new THREE.Vector3();
-  let fit = 1, W = 1, H = 1, wide = true, SEP = 1.75;
+  let fit = 1, W = 1, H = 1;
   function camAt(p) {
     let k = 0; while (k < K.length - 2 && p > K[k + 1][0]) k++;
     const [p0, a0, t0] = K[k], [p1, a1, t1] = K[k + 1];
@@ -200,8 +196,7 @@ function start() {
     W = stage.clientWidth; H = stage.clientHeight;
     renderer.setSize(W, H, false);
     camera.aspect = W / H;
-    wide = W > 760; SEP = wide ? 1.75 : .95;
-    modLabels.forEach((el, i) => { el.innerHTML = wide ? modNames[i] : `<b>${i + 1}</b>`; });
+    const wide = W > 760;
     const eff = wide ? camera.aspect * .72 : camera.aspect;
     fit = wide ? Math.max(1, Math.pow(1.5 / eff, .85)) : Math.max(1, Math.pow(1.55 / eff, .88));
     if (wide) camera.setViewOffset(W, H, -W * .13, 0, W, H);
@@ -217,9 +212,9 @@ function start() {
     requestAnimationFrame(frame);
     const d = target - prog;
     prog = reduce || Math.abs(d) < .0002 ? target : prog + d * .09;
-    updateCopy(prog);
+    const p = prog * finish;
+    updateCopy(p);
     if (!visible) return;
-    const p = prog;
 
     // 1 · plan draws itself
     const pt = seg(p, 0, .15);
@@ -234,20 +229,11 @@ function start() {
     planeY.constant = 4.7 * ease(seg(p, .17, .38));
     const s = p > .585 ? 40 : -6.2 + 11.4 * ease(seg(p, .40, .57));
     const built = planeY.constant > .02;
-    mods.forEach(m => { m.group.visible = built; });
+    mods.forEach(group => { group.visible = built; });
     wipeReal.constant = s; wipeWhite.constant = -s;
 
-    // 4 · modules split   5 · back together
-    const sep = ease(seg(p, .60, .72)) * (1 - ease(seg(p, .84, .95)));
-    const lift = [.32, .55, .32];
-    mods.forEach(m => {
-      const ox = (m.i - 1) * SEP * sep;
-      m.group.position.set(ox, lift[m.i] * sep, 0);
-      m.lo.constant = -(XB[m.i] + ox);
-      m.hi.constant = XB[m.i + 1] + ox;
-    });
-    sun.color.copy(cool).lerp(warm, seg(p, .82, 1));
-    sun.intensity = 2.4 + seg(p, .82, 1) * .4;
+    sun.color.copy(cool).lerp(warm, seg(p, .48, .60));
+    sun.intensity = 2.4 + seg(p, .48, .60) * .4;
 
     camAt(p);
     renderer.render(scene, camera);
@@ -260,11 +246,6 @@ function start() {
       el.style.opacity = o.toFixed(2);
     };
     L.forEach(l => place(l.el, l.pos, l.op(p)));
-    const mo = seg(sep, .55, .9);
-    modLabels.forEach((el, i) => {
-      const cx = [-2.45, 0, 2.45][i] + (i - 1) * SEP * sep;
-      place(el, v3.set(cx, 4.2 + lift[i] * sep + (i === 1 ? .45 : 0), 0), mo);
-    });
   }
   frame();
 }

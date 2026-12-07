@@ -59,10 +59,9 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}img{display:block;max-width:100%
   <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
   <ul id="menu">
     <li><a href="#build">How it's built</a></li>
-    <li><a href="#modules">Modules</a></li>
+    <li><a href="#modules">Models</a></li>
     <li><a href="#houses">Houses</a></li>
     <li><a href="#materials">Materials</a></li>
-    <li><a href="#custom">Custom</a></li>
     <li><a href="#about">About</a></li>
     <li><a class="pill" href="#contact">Contact</a></li>
   </ul>
@@ -127,7 +126,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}img{display:block;max-width:100%
 </section>
 
 <style>
-.build{position:relative;height:560vh;background:var(--shell)}
+.build{position:relative;height:300vh;height:300svh;background:var(--shell)}
 .build .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .build .paper{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;background-position:center;opacity:var(--grid,1);-webkit-mask-image:radial-gradient(ellipse at 60% 50%,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse at 60% 50%,#000 30%,transparent 78%)}
 .build .glow{position:absolute;inset:0;background:radial-gradient(ellipse at 65% 70%,rgba(229,201,162,.75),transparent 65%);opacity:var(--warm,0)}
@@ -138,16 +137,15 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}img{display:block;max-width:100%
 .build .step.on{opacity:1;transform:none;position:relative}
 .build .step h3{font-size:clamp(30px,3.2vw,46px);letter-spacing:-.03em;margin-bottom:16px}
 .build .step p{color:var(--muted)}
-.build .rail{position:absolute;left:var(--pad);right:var(--pad);bottom:28px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;z-index:3;font-size:13px;color:var(--muted)}
+.build .rail{position:absolute;left:var(--pad);right:var(--pad);bottom:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;z-index:3;font-size:13px;color:var(--muted)}
 .build .rail div{border-top:1px solid var(--line);padding-top:10px;position:relative}
 .build .rail div::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:var(--f,0%);background:var(--cocoa)}
 .build .rail div.on{color:var(--cocoa)}
 .lbl{position:absolute;left:0;top:0;z-index:2;font-size:13px;color:var(--cocoa);white-space:nowrap;pointer-events:none;transform:translate(-50%,-50%);opacity:0;transition:opacity .4s}
-.build .lbl.mod{display:none}
 .loader{position:absolute;right:var(--pad);top:96px;font-size:13px;color:var(--muted);z-index:3;transition:opacity .5s}
 .build .fallback{position:absolute;inset:0;display:none}.build .fallback img{width:100%;height:100%;object-fit:cover}
 .build.nogl .fallback{display:block}.build.nogl canvas{display:none}
-@media(max-width:760px){.build .copy{top:auto;bottom:84px;transform:none;width:auto;right:var(--pad);background:linear-gradient(transparent,rgba(244,237,226,.92) 18%);padding-top:30px}.build .step h3{font-size:28px;margin-bottom:8px}.build .step p{font-size:15px;margin:0}.build .rail span{display:none}.build .rail{grid-template-columns:repeat(5,1fr)}.lbl{font-size:11.5px}}
+@media(max-width:760px){.build .copy{top:auto;bottom:84px;transform:none;width:auto;right:var(--pad);background:linear-gradient(transparent,rgba(244,237,226,.92) 18%);padding-top:30px}.build .step h3{font-size:28px;margin-bottom:8px}.build .step p{font-size:15px;margin:0}.build .rail span{display:none}.build .rail{grid-template-columns:repeat(3,1fr)}.lbl{font-size:11.5px}}
 </style>
 <section class="build" id="build" aria-label="How a WoodsWork house is built">
   <div class="stage" id="stage">
@@ -159,53 +157,77 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}img{display:block;max-width:100%
     <div class="copy">
       <div class="tag"><span class="dim" style="margin:0"><i></i></span>How it's built</div>
       <div class="steps">
-        <div class="step on"><h3>It starts as a <em>plan.</em></h3><p>Every house begins on paper, drawn to fit your land, the light and the way you live.</p></div>
+        <div class="step on"><h3>It starts as a <em>plan.</em></h3><p>Each model starts with a fixed floor plan that guides how we build and assemble its modules.</p></div>
         <div class="step"><h3>Then the walls go up.</h3><p>A solid timber frame, cut and joined by hand in the workshop. One piece at a time.</p></div>
         <div class="step"><h3>Cedar, steel and <em>glass.</em></h3><p>Vertical cedar outside, a standing-seam steel roof, black frames and big windows that open to the view.</p></div>
-        <div class="step"><h3>Made in <em>modules.</em></h3><p>The house comes apart into road-sized modules. Each one travels on its own, no special convoy.</p></div>
-        <div class="step"><h3>Back together on <em>your land.</em></h3><p>We drive the modules to you, join them on site, and lay the deck. Then the kettle goes on.</p></div>
       </div>
     </div>
-    <div class="rail" id="rail"><div><span>Plan</span></div><div><span>Frame</span></div><div><span>Materials</span></div><div><span>Modules</span></div><div><span>On site</span></div></div>
+    <div class="rail" id="rail"><div><span>Plan</span></div><div><span>Frame</span></div><div><span>Materials</span></div></div>
   </div>
 </section>
 
 <style>
-.modules{background:var(--paper)}
-.modules .head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(40px,5vw,70px)}
-.cfg{display:grid;grid-template-columns:340px minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start}
-.cfg .panel{display:flex;flex-direction:column;gap:22px}
-.cfg .lab{font-size:14px;color:var(--muted);margin-bottom:10px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--cocoa);font:inherit;font-size:15px;cursor:pointer;transition:background .3s,border-color .3s,transform .3s var(--ease)}
-.chip:hover{border-color:var(--cocoa);transform:translateY(-1px)}.chip b{font-weight:400;color:var(--clay);font-size:18px;line-height:1}
-.chip[aria-pressed=true]{background:var(--cocoa);color:var(--paper);border-color:var(--cocoa)}
-.chip:disabled{opacity:.4;cursor:not-allowed;transform:none}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.stats div{background:var(--paper);padding:14px 16px}.stats b{display:block;font-weight:400;font-size:30px;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}.stats span{font-size:13px;color:var(--muted)}
-.plan{background:var(--shell);border-radius:20px;padding:clamp(18px,3vw,40px);min-height:420px;display:flex;flex-direction:column;position:relative;overflow:hidden}
-.plan .paper{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px;opacity:.55}
-.plan svg{position:relative;width:100%;height:auto;flex:1;max-height:520px}
-.plan .hint{position:relative;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.plan .mod{cursor:pointer}.plan .mod:hover .x,.plan .mod:focus .x{opacity:1}.plan .x{opacity:0;transition:opacity .3s}
-.plan .pop{animation:pop .7s var(--ease)}@keyframes pop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
-@media(max-width:900px){.modules .head,.cfg{grid-template-columns:1fr}.plan{min-height:0}}
+.models{background:var(--paper)}
+.models .model-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px);margin-top:clamp(30px,5vw,56px)}
+.models figure{margin:0;min-width:0}
+.models svg{display:block;width:100%;height:auto;background:var(--shell);border-radius:18px}
+.models figcaption{padding:18px 0 0}
+.models h3{margin:0 0 6px}
+.models .small{margin:0}
+@media(max-width:680px){.models .model-grid{grid-template-columns:1fr}}
 </style>
-<section class="band modules" id="modules">
+<section class="band models" id="modules">
   <div class="wrap">
-    <div class="head">
-      <div><div class="dim" data-reveal><i></i>Modules</div><h2 data-reveal>A home with room to <em>grow.</em></h2></div>
-      <p data-reveal>Ask Aaron to show you his floor plans, or work with him on a custom layout for your land. If you think you might need more space later, he can plan where another room could join the house.</p>
-    </div>
-    <div class="cfg" data-reveal>
-      <div class="panel">
-        <div><div class="lab">Your starting point</div><div class="chips" role="group" aria-label="House layout"><button class="chip" id="existingPlan" aria-pressed="true">Aaron's layouts</button><button class="chip" id="customPlan" aria-pressed="false">Custom layout</button></div></div>
-        <div><div class="lab">Try a future extension</div><div class="chips" id="addChips"></div></div>
-        <div><div class="lab">In this example</div><div class="chips"><button class="chip" id="deckChip" aria-pressed="false">Cedar deck</button><button class="chip" id="resetChip">Reset example</button></div></div>
-        <div class="stats" aria-live="polite"><div><b id="sMods">3</b><span>modules</span></div><div><b id="sArea">18 m²</b><span>inside</span></div><div><b id="sLen">7.2 m</b><span>long</span></div><div><b id="sSleep">2</b><span>sleep here</span></div></div>
-        <button class="btn" id="sendLayout">Ask Aaron about his layouts &rarr;</button>
-      </div>
-      <div class="plan"><div class="paper"></div><p style="position:relative;margin:0">An example house. Try adding a bedroom for guests or a studio for work.</p><svg id="planSvg" role="group" aria-label="Example floor plan with optional extensions"></svg><div class="hint"><span id="extensionHint">Choose a room to extend the house.</span><span>Illustrative plan. Sizes are approximate.</span></div></div>
+    <div class="dim" data-reveal><i></i>Models</div>
+    <h2 data-reveal>Two tiny <em>houses.</em></h2>
+    <p data-reveal>Choose the compact Surf Cabin or the Larger Tiny House. Each model has a fixed floor plan and module configuration.</p>
+    <div class="model-grid">
+      <figure data-reveal>
+        <svg viewBox="0 0 480 300" role="img" aria-labelledby="surf-cabin-title">
+          <title id="surf-cabin-title">Concept drawing of the compact Surf Cabin with a timber deck and surfboard</title>
+          <defs>
+            <pattern id="cabin-cedar" width="22" height="22" patternUnits="userSpaceOnUse">
+              <rect width="22" height="22" fill="#E5C9A2"/>
+              <path d="M1 0v22m10-22v22" stroke="#C76F4D" stroke-opacity=".65"/>
+            </pattern>
+          </defs>
+          <path d="M62 237h356" stroke="#563F39" stroke-opacity=".28"/>
+          <path d="M102 222h279l19 15H83z" fill="#EADBC4" stroke="#563F39"/>
+          <path d="M126 130h224v92H126z" fill="url(#cabin-cedar)" stroke="#563F39" stroke-width="2"/>
+          <path d="M112 132l57-46h137l58 46z" fill="#3C4636" stroke="#2F241F" stroke-width="2"/>
+          <path d="M193 89l-43 40m72-40-18 40m47-40 8 40m18-40 38 40" fill="none" stroke="#ABB79B" stroke-opacity=".45"/>
+          <path d="M152 151h104v49H152z" fill="#ABB79B" stroke="#563F39" stroke-width="4"/>
+          <path d="M203 152v47m-40-8 26-31" fill="none" stroke="#FAF6EF" stroke-opacity=".85" stroke-width="2"/>
+          <path d="M277 151h47v71h-47z" fill="#F4EDE2" stroke="#563F39" stroke-width="4"/>
+          <path d="M311 186h5" stroke="#563F39" stroke-width="2"/>
+          <path d="M362 223c-6-10-6-27 4-49 6-14 14-22 18-21 4 1 4 13 0 27-6 22-13 38-22 43z" fill="#C76F4D" stroke="#563F39" stroke-width="1.5"/>
+          <path d="M364 217l17-57" stroke="#F4EDE2" stroke-width="1.5"/>
+        </svg>
+        <figcaption><h3>Surf Cabin</h3><p class="small">Compact model · Concept illustration</p></figcaption>
+      </figure>
+      <figure data-reveal>
+        <svg viewBox="0 0 480 300" role="img" aria-labelledby="larger-house-title">
+          <title id="larger-house-title">Concept drawing of the larger tiny house with a long timber deck and broad windows</title>
+          <defs>
+            <pattern id="house-cedar" width="24" height="24" patternUnits="userSpaceOnUse">
+              <rect width="24" height="24" fill="#E5C9A2"/>
+              <path d="M1 0v24m12-24v24" stroke="#C76F4D" stroke-opacity=".65"/>
+            </pattern>
+          </defs>
+          <path d="M28 237h424" stroke="#563F39" stroke-opacity=".28"/>
+          <path d="M49 222h376l18 15H33z" fill="#EADBC4" stroke="#563F39"/>
+          <path d="M64 117h352v105H64z" fill="url(#house-cedar)" stroke="#563F39" stroke-width="2"/>
+          <path d="M331 56h11v44h-11z" fill="#563F39"/>
+          <path d="M50 119l69-55h244l68 55z" fill="#3C4636" stroke="#2F241F" stroke-width="2"/>
+          <path d="M144 67l-52 49m87-49-33 49m67-49-12 49m47-49 8 49m27-49 27 49m8-49 47 49" fill="none" stroke="#ABB79B" stroke-opacity=".45"/>
+          <path d="M89 142h101v57H89zM285 142h106v57H285z" fill="#ABB79B" stroke="#563F39" stroke-width="4"/>
+          <path d="M138 143v55m199-55v55m-233-10 29-34m169 34 29-34" fill="none" stroke="#FAF6EF" stroke-opacity=".85" stroke-width="2"/>
+          <path d="M211 142h54v80h-54z" fill="#F4EDE2" stroke="#563F39" stroke-width="4"/>
+          <path d="M221 152h34v42h-34z" fill="#ABB79B" stroke="#563F39" stroke-width="2"/>
+          <path d="M250 204h7" stroke="#563F39" stroke-width="2"/>
+        </svg>
+        <figcaption><h3>Larger Tiny House</h3><p class="small">Larger model · Concept illustration</p></figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -234,15 +256,6 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}img{display:block;max-width:100%
     <figure class="card"><div class="ph"><picture><source srcset="assets/img/hero-forest.webp" type="image/webp"><img src="assets/img/hero-forest.jpg" alt="The house with a corrugated roof in a pine forest, smoke from the stove" loading="lazy"></picture></div><figcaption><h3>a floresta.</h3><div class="meta">3 modules · wood stove · weathered cedar<br>In the pines, morning light</div></figcaption></figure>
   </div>
 </section>
-
-<style>
-.marquee{overflow:hidden;background:var(--paper);padding:clamp(24px,3.6vw,48px) 0;border-bottom:1px solid var(--line)}
-.marquee .row{display:flex;width:max-content;animation:slide 38s linear infinite;font-size:clamp(32px,5vw,72px);line-height:1;letter-spacing:-.03em;color:var(--cocoa)}
-.marquee .row span{padding-right:.5em;white-space:nowrap}.marquee .row em{color:var(--clay)}
-.marquee svg{height:.62em;width:auto;vertical-align:-.02em;margin:0 .35em 0 -.15em}
-@keyframes slide{to{transform:translateX(-50%)}}
-</style>
-<div class="marquee" aria-hidden="true"><div class="row" id="marq"></div></div>
 
 <style>
 .materials .grid{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
@@ -309,9 +322,9 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}img{display:block;max-width:100%
     <div class="dim" data-reveal><i></i>Who it's for</div>
     <h2 data-reveal style="max-width:16ch">Made for people who'd <em>rather</em> be outside.</h2>
     <div class="grid">
-      <article data-reveal><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 52h52M14 52 30 22l16 30"/><path class="acc" stroke="currentColor" d="M30 22v30M24 52l6-11 6 11"/><circle class="acc" cx="50" cy="14" r="4"/></svg><h3>Glamping and guest houses</h3><p>Distinctive rooms for alojamento local, farm stays and rural tourism. Start with one, add more as bookings grow.</p></article>
+      <article data-reveal><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 52h52M14 52 30 22l16 30"/><path class="acc" stroke="currentColor" d="M30 22v30M24 52l6-11 6 11"/><circle class="acc" cx="50" cy="14" r="4"/></svg><h3>Glamping and guest houses</h3><p>A small place for guests to stay at a farm, glamping site or alojamento local.</p></article>
       <article data-reveal><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 50h56M8 50V40M18 50V40M28 50V40M8 44h20"/><path class="acc" d="M44 50V36M44 22c-7 0-9 6-9 9 0 4 4 6 9 6s9-2 9-6c0-3-2-9-9-9z"/></svg><h3>Your own land</h3><p>A home, a guest house or a studio at the bottom of the garden, on land you already own.</p></article>
-      <article data-reveal><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><path d="M10 32h44M32 10c-8 8-8 36 0 44M32 10c8 8 8 36 0 44"/><path class="acc" d="M20 24c0-4 3-7 6-7s6 3 6 7c0 5-6 11-6 11s-6-6-6-11z"/></svg><h3>Moving to Portugal</h3><p>Buying a plot from abroad? We can talk in English, plan remotely and send photos at every stage.</p></article>
+      <article data-reveal><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><path d="M10 32h44M32 10c-8 8-8 36 0 44M32 10c8 8 8 36 0 44"/><path class="acc" d="M20 24c0-4 3-7 6-7s6 3 6 7c0 5-6 11-6 11s-6-6-6-11z"/></svg><h3>Moving to Portugal</h3><p>Buying a plot from abroad? We can talk in English and discuss the two models and delivery remotely.</p></article>
       <article data-reveal><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14 58c-6-14-4-40 6-52 10 12 12 38 6 52z"/><path d="M20 10v46"/><path class="acc" d="M34 44h24v-18H34zM30 48h32"/></svg><h3>Surfers and remote workers</h3><p>Wake up near the waves, work at the hatch, rinse off at the outdoor shower. Peniche is right there.</p></article>
     </div>
   </div>
@@ -353,34 +366,11 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}img{display:block;max-width:100%
     </div></div>
     <div class="steps" id="psteps">
       <div><span class="num">Week 0</span><h3>Talk</h3><p>Tell us about your land, what the house is for and your budget. We'll visit if we can.</p></div>
-      <div><span class="num">Weeks 1–4</span><h3>Design</h3><p>A plan and simple 3D views, fitted to your site. We help with what the câmara asks for.</p></div>
+      <div><span class="num">Weeks 1–4</span><h3>Site planning</h3><p>We review the plan for your chosen model and discuss where it will sit and how it will be delivered.</p></div>
       <div><span class="num">Weeks 5–16</span><h3>Build</h3><p>Your modules are built by hand in Atouguia da Baleia. Come and see them whenever you like.</p></div>
       <div><span class="num">Delivery day</span><h3>Deliver</h3><p>The modules travel by road, are joined on your foundations and connected. The deck goes on last.</p></div>
     </div>
     <p class="cap" style="margin-top:26px">Timings are a first guess and depend on each project.</p>
-  </div>
-</section>
-
-<style>
-.custom{position:relative;color:#FBF8F2;overflow:hidden;min-height:90vh;display:flex;align-items:flex-end}
-.custom picture,.custom picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.custom picture img{transform:scale(1.12) translateY(var(--py,0px));will-change:transform}
-.custom::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(18,22,30,.78),rgba(18,22,30,.25) 60%,rgba(18,22,30,.05)),linear-gradient(0deg,rgba(18,22,30,.5),transparent 50%)}
-.custom .wrap{position:relative;z-index:2;width:100%;padding-block:clamp(80px,10vw,140px)}
-.custom h2{font-size:clamp(40px,6vw,88px);max-width:12ch}
-.custom p{max-width:44ch;opacity:.9;margin-top:22px}
-.custom ul{list-style:none;padding:0;margin:26px 0 34px;display:flex;flex-wrap:wrap;gap:8px}
-.custom li{border:1px solid rgba(251,248,242,.4);border-radius:999px;padding:6px 14px;font-size:14px}
-.custom .btn{background:#FBF8F2;color:var(--cocoa)}.custom .btn:hover{background:var(--sand)}
-</style>
-<section class="custom" id="custom">
-  <picture><source srcset="assets/img/night-dunes.webp" type="image/webp"><img src="assets/img/night-dunes.jpg" alt="" loading="lazy"></picture>
-  <div class="wrap">
-    <div class="dim" style="color:rgba(251,248,242,.75)" data-reveal><i></i>Custom commissions</div>
-    <h2 data-reveal>Something of <em>your own.</em></h2>
-    <p data-reveal>A sauna module for your guests. A bigger window towards the sea. A layout for a family of five. Aaron will draw a one-off house with you, from a blank page, and build it like the rest: by hand, in modules.</p>
-    <ul data-reveal><li>Saunas and wellness</li><li>Studios and offices</li><li>Groups of houses for glamping</li><li>Your own sketch</li></ul>
-    <a class="btn" href="#contact" data-reveal id="customBtn">Start a custom house →</a>
   </div>
 </section>
 
@@ -452,8 +442,14 @@ select option{color:#2F241F}textarea{min-height:130px;resize:vertical}
       <label>Your name<input name="name" required autocomplete="name"></label>
       <label>Email<input name="email" type="email" required autocomplete="email"></label>
       <label>Where is your land?<input name="where" placeholder="e.g. near Óbidos, or still looking"></label>
-      <label>What is it for?<select name="use"><option>Glamping or guest house</option><option>My own home</option><option>A holiday house</option><option>Studio or office</option><option>A custom house</option><option>Not sure yet</option></select></label>
-      <label class="full">Your layout<input name="layout" id="layoutField" placeholder="Ask about existing plans or describe your own"></label>
+      <label>What is it for?<select name="use"><option>Glamping or guest house</option><option>My own home</option><option>A holiday house</option><option>Studio or office</option><option>Not sure yet</option></select></label>
+      <label class="full">Which model interests you?
+        <select name="model">
+          <option value="">Not sure yet</option>
+          <option>Surf Cabin</option>
+          <option>Larger Tiny House</option>
+        </select>
+      </label>
       <label class="full">Message<textarea name="msg" placeholder="Anything we should know: budget, timing, the view…"></textarea></label>
       <button class="btn full" type="submit">Prepare my message →</button>
       <div class="done" id="done" aria-live="polite"><b>Your message is ready.</b> This preview doesn't send it for you: copy it, or open it in your email app, and send it to woodswork@gmail.com.<pre id="out"></pre><div class="row"><button type="button" class="btn" id="copyBtn">Copy message</button><a class="btn" id="mailBtn" href="#">Open in email</a></div></div>
@@ -479,7 +475,7 @@ footer .bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;m
         <div class="big">Built by hand.<br>Ready to <span class="serif">travel.</span></div>
         <p style="margin-top:12px">Feitas à mão. Prontas a viajar.</p>
       </div>
-      <ul><li><a href="#build">How it's built</a></li><li><a href="#modules">Modules</a></li><li><a href="#houses">Houses</a></li><li><a href="#materials">Materials</a></li><li><a href="#custom">Custom</a></li><li><a href="#about">About</a></li></ul>
+      <ul><li><a href="#build">How it's built</a></li><li><a href="#modules">Models</a></li><li><a href="#houses">Houses</a></li><li><a href="#materials">Materials</a></li><li><a href="#about">About</a></li></ul>
       <ul><li>WoodsWork</li><li>Atouguia da Baleia, Peniche</li><li>woodswork@gmail.com</li><li><a href="#contact">Get in touch →</a></li></ul>
     </div>
     <div class="bot"><span>© 2026 WoodsWork. Handmade tiny houses, Portugal.</span><span>All house images are visualisations. No cookies, no tracking.</span></div>
@@ -487,7 +483,7 @@ footer .bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;m
 </footer>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script src="app.js?v=20261207-modules" defer></script>
-<script type="module" src="scene.js"></script>
+<script src="app.js?v=20261207-fixed-models" defer></script>
+<script type="module" src="scene.js?v=20261207-finish"></script>
 </body>
 </html>

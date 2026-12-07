@@ -2,6 +2,14 @@
 Log of every change made by ChatGPT. Newest first. Claude reads this to catch up.
 Format: date - what changed - files touched - why - anything left undone.
 
+2026-12-07 - index.html and app.js: removed custom builds and expansion offers from the site and navigation. Clarified fixed layouts and module configurations, revised the site planning step, and updated the contact form to capture the chosen model. Pending live review.
+
+2026-12-07 - index.html and app.js: replaced the Modules configurator with two vector concepts for the Surf Cabin and Larger Tiny House. Retained the section URL and removed the configurator script. Pending live review.
+
+2026-12-07 - index.html and app.js: removed the scrolling banner between Houses and Materials and its animation code. Pending live review.
+
+2026-12-07 - index.html and scene.js: shortened the scroll sequence to two screen heights of pinned travel. Kept plan, frame and materials and ended on the assembled house with its colours. Pending live review.
+
 2026-12-07 - index.html: versioned the script URL so cached copies of the old configurator refresh on Pages. Pending live browser check.
 
 2026-12-07 - index.html and app.js: distinguish existing and custom layout enquiries. Keep an illustrative base house and allow two optional future rooms in the sketch. Carry requests to the form. Pending live browser review.
