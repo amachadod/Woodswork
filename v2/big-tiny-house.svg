@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 350" fill="none" stroke="#563F39" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+<title>Big Tiny House · concept visualisation</title>
+<defs>
+ <pattern id="cedar" width="31" height="104" patternUnits="userSpaceOnUse">
+  <rect width="31" height="104" fill="#E5C9A2" stroke="none"/>
+  <path d="M1 0v104m15-104v104" stroke="#C76F4D" stroke-width="6" opacity=".23"/>
+  <path d="M0 0v104M7 0v104M15 0v104M23 0v104" stroke-width=".76"/>
+  <path d="M2 0q1 18 0 35t0 69M11 0v43q-2 7 0 11v50M19 54v38M25 0q3 12 1 36t1 68" opacity=".48" stroke-width=".46"/>
+  <ellipse cx="12" cy="49" rx=".8" ry="3" stroke-width=".6"/>
+ </pattern>
+ <pattern id="roof" width="17" height="90" patternUnits="userSpaceOnUse">
+  <rect width="17" height="90" fill="#3C4636" stroke="none"/>
+  <path d="M1 0v90" stroke="#2F241F" stroke-width="1.8"/>
+  <path d="M2 0v90M15 0v90" stroke="#FAF6EF" stroke-width=".7" opacity=".55"/>
+ </pattern>
+ <pattern id="boards" width="64" height="6" patternUnits="userSpaceOnUse">
+  <rect width="64" height="6" fill="#EADBC4" stroke="none"/>
+  <path d="M0 .6h64" stroke-width=".75"/><path d="M4 3q10 1 32 0m4 0h8" stroke-width=".5" opacity=".45"/>
+ </pattern>
+ <pattern id="shade" width="4" height="4" patternTransform="rotate(32)" patternUnits="userSpaceOnUse">
+  <path d="M0 0v4" stroke-width="1.3"/>
+ </pattern>
+ <linearGradient id="glass" x2=".7" y2="1">
+  <stop stop-color="#ABB79B"/><stop offset=".46" stop-color="#F4EDE2"/><stop offset="1" stop-color="#EADBC4"/>
+ </linearGradient>
+ <g id="stool">
+  <path d="M-7 -32l-4 32m17-32 4 32M0-32v26M-9-11l9-4 9 4z" stroke-width="1.8"/>
+  <ellipse cy="-32" rx="11" ry="4" fill="#C76F4D"/><ellipse cy="-34" rx="11" ry="4" fill="#E5C9A2"/>
+ </g>
+</defs>
+<g transform="translate(134.0 256) skewY(-9)">
+ <!-- Setting out lines, hatching and deck -->
+ <path d="M-158 0H398M-46 36H423M-58 -35 105 63M265 -32l155 93" stroke-width=".65" opacity=".48" stroke-dasharray="14 4 2 4"/>
+ <path d="M-112-46H347l101 88H36Z" fill="url(#shade)" opacity=".45" stroke="none"/>
+ <path d="M-120-56H233l156 92H36Z" fill="url(#boards)" stroke-width="1.4"/>
+ <path d="M-120-56 36 36v8L-120-48Z" fill="#C76F4D"/>
+ <path d="M36 36H389v8H36Z" fill="#E5C9A2" stroke-width="1.3"/>
+ <path d="M-38 0H318l60 32H31Z" fill="url(#shade)" stroke="none" opacity=".7"/>
+ <!-- Gable end -->
+ <g transform="matrix(1 .59 0 1 0 0)">
+  <path d="M-96 0v-117l48-46 48 46V0Z" fill="url(#cedar)" stroke-width="1.5"/>
+  <path d="M-96 0v-117l48-46 48 46V0Z" fill="url(#shade)" stroke="none" opacity=".78"/>
+  <path d="M-101-116l53-53 53 53v5l-53-51-53 51Z" fill="#3C4636"/>
+  <path d="M-90-109V-4h84" stroke="#2F241F" stroke-width="2.4"/>
+  <path d="M-91-104q-13 9 0 14m-8 0h16m-16 0q8 6 16 0" fill="#563F39" stroke-width="1.6"/>
+ </g>
+ <path d="M0 0v-117h318V0Z" fill="url(#cedar)" stroke-width="1.6"/>
+ <path d="M0-117h318v17H16Z" fill="url(#shade)" stroke="none"/>
+ <path d="M2-113V0H318v-113" stroke-width="3" stroke="#2F241F"/>
+ <!-- Folded seams and flue -->
+ <path d="M0-117h323v6H0Z" fill="#2F241F"/>
+ <g transform="matrix(1 0 .615 1 0 -117)">
+  <rect x="-2" y="-80" width="326" height="80" fill="url(#roof)" stroke="#2F241F" stroke-width="2"/>
+  <path d="M-3-80h328v4H-3Z" fill="#3C4636"/>
+ </g>
+ <path d="M20-137h29l-10-12H12Z" fill="#3C4636"/>
+ <path d="M26-143v-75h8v75q-4 3-8 0Z" fill="#2F241F"/>
+ <path d="M28-145v-72" stroke="#ABB79B"/><path d="M23-217h14v-4H23Z" fill="#3C4636"/>
+ <path d="M21-92h46v44H21Z" stroke="#2F241F" stroke-width="5" fill="url(#glass)"/>
+ <path d="M27-52l28-38m-18 37 26-35" stroke="#FAF6EF" stroke-width="3"/>
+ <path d="M17-46h56v3H17Z" fill="#563F39"/>
+ <g transform="translate(99)">
+  <rect y="-98" width="42" height="96" fill="url(#glass)" stroke="#2F241F" stroke-width="5"/>
+  <path d="M4-3v-91h34v91M3-10h36" stroke-width="1.6"/>
+  <path d="M7-38l28-43M7-29l28-43" stroke="#FAF6EF" stroke-width="3"/>
+  <path d="M3-48h8" stroke="#2F241F" stroke-width="2.6"/>
+ </g>
+ <g transform="translate(158)">
+  <rect y="-95" width="104" height="54" fill="#563F39" stroke="#2F241F" stroke-width="4"/>
+  <path d="M4-87h96v44H4Z" fill="#EADBC4"/>
+  <path d="M4-86h96v22H4Z" fill="#E5C9A2"/>
+  <path d="M0-95h104l27 28H27Z" fill="url(#glass)" stroke="#2F241F" stroke-width="3"/>
+  <path d="M11-93h89l20 22H30Z" stroke-width="1"/>
+  <path d="M47-90l-6 15m11-15-6 15" stroke="#FAF6EF" stroke-width="2"/>
+  <path d="M0-40h108l21 11H20Z" fill="#EADBC4"/><path d="M20-29h109v4H20Z" fill="#E5C9A2"/>
+  <path d="M1-40l19 11v4L1-36zm9 7 14 8-14 8zm83 0 14 8-14 8Z" fill="#C76F4D"/>
+  <path d="M36-45q8-2 4 3h-4M28-46h9v9h-9Z" fill="#FAF6EF"/>
+  <use href="#stool" x="48" y="24"/><use href="#stool" x="88" y="24"/>
+ </g>
+ <path d="M273-94h30v54h-30Z" fill="url(#glass)" stroke="#2F241F" stroke-width="4"/>
+ <path d="M280-56l18-26m-19 35 18-26" stroke="#FAF6EF" stroke-width="2"/>
+</g></svg>
