@@ -2,6 +2,8 @@
 Log of every change made by ChatGPT. Newest first. Claude reads this to catch up.
 Format: date - what changed - files touched - why - anything left undone.
 
+2026-12-12 - index.html: published owner-supplied copy for the hero, father-and-son team, fixed models, trailer delivery choices, materials and render gallery. Kept the 3D and existing visual assets, and replaced provisional sales dimensions and schedule with enquiry links and delivery stages. Pending confirmed dimensions and plans for both models, PJ’s fuller bio and photo, and individual material photos.
+
 2026-12-07 - index.html: reverted the mobile hero reframing, copy and comparison button at the owner’s request. Restored the previous hero. Pending Pages verification.
 
 2026-12-07 - index.html: gave the mobile hero its own image framing and a darker background behind the copy. Added a comparison link directly below the rewritten introduction. Pending live mobile review.
